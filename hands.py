@@ -16,7 +16,17 @@ MODEL_URL = (
     "hand_landmarker/float16/latest/hand_landmarker.task"
 )
 
+# Which dots are linked with a line (every hand has 21 dots, 0 to 20)
+LINES = [
+    (0, 1), (1, 2), (2, 3), (3, 4),         # thumb
+    (0, 5), (5, 6), (6, 7), (7, 8),         # index finger
+    (9, 10), (10, 11), (11, 12),            # middle finger
+    (13, 14), (14, 15), (15, 16),           # ring finger
+    (0, 17), (17, 18), (18, 19), (19, 20),  # little finger
+]
+
 # Colors in OpenCV are blue, green, red
+GREEN = (0, 255, 0)
 RED = (0, 0, 255)
 
 
@@ -51,6 +61,8 @@ def find_hands(model, frame, milliseconds):
 
 
 def draw_hand(frame, points):
+    for start, end in LINES:
+        cv2.line(frame, points[start], points[end], GREEN, 2)
     for point in points:
         cv2.circle(frame, point, 5, RED, -1)
 
