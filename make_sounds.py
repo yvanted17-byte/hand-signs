@@ -95,6 +95,18 @@ def lightning():
     return sound
 
 
+def wind():
+    """Two fast cuts through the air."""
+    sound = np.zeros(int(1.5 * RATE))
+    for start, amount in ((0, 14), (0.4, 9)):
+        t = seconds(0.9)
+        volume = np.exp(-((t - 0.2) / 0.09) ** 2) + 0.25 * np.exp(-t * 4)
+        whistle = tone(500 + 1400 * np.exp(-((t - 0.2) / 0.12) ** 2), 0.9)
+        cut = darker(noise(0.9), amount) + 0.25 * whistle
+        add(sound, cut * volume, start)
+    return sound
+
+
 if __name__ == "__main__":
-    for make in (sign, fire, lightning):
+    for make in (sign, fire, lightning, wind):
         save(make.__name__, make())
