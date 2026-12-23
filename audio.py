@@ -6,11 +6,11 @@ import pygame
 
 from techniques import TECHNIQUES
 
-MUSIC = Path(__file__).parent / "music"    # the songs for the signs
+MUSIC = Path(__file__).parent / "musics"   # the songs for the signs
 SOUNDS = Path(__file__).parent / "sounds"  # the sounds for the techniques
 
 # CHANGE YOUR SONGS HERE
-# file: the name of a song in the music folder
+# file: the name of a song in the musics folder
 # start: where your part begins, in seconds
 # length: how many seconds you want to hear
 SONGS = {

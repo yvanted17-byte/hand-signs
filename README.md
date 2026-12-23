@@ -48,7 +48,7 @@ Press **Q** or close the window to stop.
 
 ## Use your own songs
 
-1. Put your song into the `music` folder, for example `mysong.mp3`.
+1. Put your song into the `musics` folder, for example `mysong.mp3`.
 2. Open `audio.py` and change the line of the sign in `SONGS`:
 
 ```python
@@ -79,5 +79,5 @@ Add it to `TECHNIQUES` in `techniques.py`:
 | `signs.py` | Checks which fingers are straight and finds the sign |
 | `techniques.py` | Remembers your last signs and finds techniques in them |
 | `audio.py` | Loads and plays the songs and sounds |
-| `music` | The songs for the signs |
+| `musics` | The songs for the signs |
 | `sounds` | The sounds for the techniques |
