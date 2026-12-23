@@ -107,6 +107,17 @@ def wind():
     return sound
 
 
+def clones():
+    """Three times "poof"."""
+    sound = np.zeros(int(1.2 * RATE))
+    for start, loud in ((0, 0.7), (0.16, 0.8), (0.34, 1)):
+        t = seconds(0.6)
+        puff = darker(noise(0.6), 9) * np.exp(-t * 9)
+        pop = tone(90 + 330 * np.exp(-t * 40), 0.6) * np.exp(-t * 22)
+        add(sound, (puff + pop) * loud, start)
+    return sound
+
+
 if __name__ == "__main__":
-    for make in (sign, fire, lightning, wind):
+    for make in (sign, fire, lightning, wind, clones):
         save(make.__name__, make())
