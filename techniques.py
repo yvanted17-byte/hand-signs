@@ -1,9 +1,25 @@
 """Remembers your last signs and finds techniques in them."""
 from collections import Counter, deque
 
+from signs import join_signs
+
+# CHANGE YOUR TECHNIQUES HERE
+# signs: the signs you make one after the other ("A + B" = both hands together)
+TECHNIQUES = {
+    "FIRE BLAST": {
+        "signs": ["FIST", "PEACE", "OPEN HAND"],
+    },
+}
+
 # All times are in seconds
 HOLD_TIME = 0.25  # hold a sign this long, then it counts
 MAX_PAUSE = 3     # after this time without a new sign we forget all signs
+
+
+def get_steps(name):
+    """Return the signs of a technique. "B + A" and "A + B" are the same."""
+    steps = TECHNIQUES[name]["signs"]
+    return [join_signs(s.strip() for s in step.split("+")) for step in steps]
 
 
 def contains(history, steps):
@@ -24,14 +40,17 @@ class TechniqueFinder:
     """Gets the sign of every picture and tells you when a technique is done."""
 
     def __init__(self):
+        longest = max(len(get_steps(name)) for name in TECHNIQUES)
         self.pictures = deque()                   # time and sign of the last pictures
-        self.history = deque(maxlen=5)            # signs that really count
+        self.history = deque(maxlen=longest + 2)  # signs that really count
         self.steady_sign = ""                     # the sign you make right now
         self.last_time = 0                        # time of the last new sign
+        self.technique = ""                       # the technique on the screen
 
     def update(self, sign, now):
         """Call this for every picture. Returns a new sign, or "" if nothing is new."""
         if now - self.last_time > MAX_PAUSE:
+            self.technique = ""
             self.history.clear()
 
         # Look at all pictures of the last moment. One wrong picture is no problem,
@@ -49,4 +68,10 @@ class TechniqueFinder:
 
         self.history.append(best)
         self.last_time = now
+        self.technique = ""
+        for name in TECHNIQUES:
+            if contains(self.history, get_steps(name)):
+                self.technique = name
+                self.history.clear()
+                break
         return best

@@ -131,6 +131,8 @@ def main():
 
         finder.update(join_signs(signs), now)
         draw_history(frame, finder.history)
+        if finder.technique:
+            write(frame, finder.technique, (15, 35), 0.7, WHITE)
 
         cv2.imshow(TITLE, frame)
         if cv2.waitKey(1) & 0xFF == ord("q") or not window_is_open():
