@@ -11,6 +11,8 @@ SIGNS = {
     "PEACE":     (None, 1, 1, 0, 0),
     "THREE":     (None, 1, 1, 1, 0),
     "ROCK":      (None, 1, 0, 0, 1),
+    "THUMB":     (1, 0, 0, 0, 0),
+    "CALL":      (1, 0, 0, 0, 1),
 }
 
 
