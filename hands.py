@@ -32,6 +32,7 @@ LINES = [
 GREEN = (0, 255, 0)
 RED = (0, 0, 255)
 WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
 
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
@@ -74,6 +75,10 @@ def draw_hand(frame, points):
 
 
 def write(frame, text, position, size, color):
+    """Write text with a black border, so you can read it on every background."""
+    x, y = position
+    for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+        cv2.putText(frame, text, (x + dx, y + dy), FONT, size, BLACK, 2, cv2.LINE_AA)
     cv2.putText(frame, text, position, FONT, size, color, 2, cv2.LINE_AA)
 
 
