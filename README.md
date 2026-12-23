@@ -1,6 +1,6 @@
 # Hand Signs
 
-Make hand signs in front of your webcam, one after the other, and start a technique with sound, like a ninja in an anime.
+Make hand signs in front of your webcam, one after the other, and start a technique with sound, like a ninja in an anime. Every sign also plays its own song.
 
 ## Start
 
@@ -28,33 +28,36 @@ Press **Q** or close the window to stop.
 | CLONES | PEACE with both hands |
 | ENERGY BALL | FIST with both hands → OPEN HAND with both hands |
 
-- Hold every sign for about half a second. You hear a short sound when it counts.
+- Hold every sign for about half a second. You hear its song when it counts.
 - After 3 seconds without a new sign you have to start again.
 - For techniques with one hand, keep the other hand out of the picture.
 - For techniques with both hands, leave some space between your hands.
 
-## Signs
+## Signs and songs
 
-| Sign | Straight fingers |
-|---|---|
-| FIST ✊ | none |
-| OPEN HAND ✋ | index, middle, ring, little |
-| POINTING ☝️ | index |
-| PEACE ✌️ | index, middle |
-| THREE | index, middle, ring |
-| ROCK 🤘 | index, little |
-| THUMB 👍 | thumb |
-| CALL 🤙 | thumb, little |
+| Sign | Straight fingers | Song |
+|---|---|---|
+| FIST ✊ | none | Beethoven, Symphony No. 5, as a trap beat |
+| OPEN HAND ✋ | index, middle, ring, little | Richard Strauss, Also sprach Zarathustra |
+| POINTING ☝️ | index | Rossini, William Tell Overture, as electro |
+| PEACE ✌️ | index, middle | Beethoven, Ode to Joy, as reggae |
+| THREE | index, middle, ring | Johann Strauss II, The Blue Danube (a waltz: 1, 2, 3) |
+| ROCK 🤘 | index, little | Grieg, In the Hall of the Mountain King, as metal |
+| THUMB 👍 | thumb | Scott Joplin, The Entertainer |
+| CALL 🤙 | thumb, little | Francisco Tárrega, Gran Vals, on a phone |
 
-## Use your own sounds
+## Use your own songs
 
-Put an mp3, ogg or wav file into the `sounds` folder and give it the name of the sound you want to replace. For example, `fire.mp3` is played instead of `fire.wav`.
-
-To give a sign its own sound, add it to `SIGN_SOUNDS` in `audio.py`:
+1. Put your song into the `music` folder, for example `mysong.mp3`.
+2. Open `audio.py` and change the line of the sign in `SONGS`:
 
 ```python
-"ROCK": "guitar",  # plays sounds/guitar.mp3
+"CALL":      {"file": "mysong.mp3",    "start": 45, "length": 10},
 ```
+
+This plays 10 seconds of the song and begins at second 45.
+
+You can also change the sounds of the techniques. Put a file with the same name into the `sounds` folder. For example, `fire.mp3` is played instead of `fire.wav`.
 
 ## Make your own technique
 
@@ -75,5 +78,6 @@ Add it to `TECHNIQUES` in `techniques.py`:
 | `hands.py` | Reads the camera, finds the 21 dots of each hand and draws everything |
 | `signs.py` | Checks which fingers are straight and finds the sign |
 | `techniques.py` | Remembers your last signs and finds techniques in them |
-| `audio.py` | Loads and plays the sounds |
-| `make_sounds.py` | Made the sounds in `sounds` with maths |
+| `audio.py` | Loads and plays the songs and sounds |
+| `music` | The songs for the signs |
+| `sounds` | The sounds for the techniques |
