@@ -10,6 +10,7 @@ SIGNS = {
     "POINTING":  (None, 1, 0, 0, 0),
     "PEACE":     (None, 1, 1, 0, 0),
     "THREE":     (None, 1, 1, 1, 0),
+    "ROCK":      (None, 1, 0, 0, 1),
 }
 
 
