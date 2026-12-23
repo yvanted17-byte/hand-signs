@@ -30,6 +30,12 @@ def darker(sound, amount):
     return sound / np.abs(sound).max()
 
 
+def tone(frequency, length):
+    """A tone. The frequency can be one number or change over time."""
+    frequency = np.broadcast_to(frequency, int(length * RATE))
+    return np.sin(2 * np.pi * np.cumsum(frequency) / RATE)
+
+
 def add(sound, extra, start):
     """Mix another sound into a sound, starting at this second."""
     first = int(start * RATE)
@@ -61,6 +67,20 @@ def sign():
     return swish
 
 
+def fire():
+    """A flame: a dark roar, a lighter hiss and small cracks."""
+    t = seconds(2.4)
+    volume = np.minimum(t / 0.12, 1) * np.exp(-t * 1.3)
+    flicker = 1 + 0.5 * darker(noise(2.4), 2000)
+    sound = darker(noise(2.4), 40) + 0.8 * darker(noise(2.4), 12)
+    sound += 0.3 * darker(noise(2.4), 3) + 0.3 * tone(70 + 90 * np.exp(-t * 5), 2.4)
+    sound *= volume * flicker
+    for start in random.uniform(0.2, 2.1, 35):
+        crack = noise(0.02) * np.exp(-seconds(0.02) * 300)
+        add(sound, crack * random.uniform(0.1, 0.4), start)
+    return sound
+
+
 if __name__ == "__main__":
-    for make in (sign,):
+    for make in (sign, fire):
         save(make.__name__, make())
