@@ -7,6 +7,9 @@ import math
 SIGNS = {
     "FIST":      (0, 0, 0, 0, 0),
     "OPEN HAND": (None, 1, 1, 1, 1),
+    "POINTING":  (None, 1, 0, 0, 0),
+    "PEACE":     (None, 1, 1, 0, 0),
+    "THREE":     (None, 1, 1, 1, 0),
 }
 
 
