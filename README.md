@@ -49,7 +49,7 @@ Press **Q** or close the window to stop.
 ## Use your own songs
 
 1. Put your song into the `musics` folder, for example `mysong.mp3`.
-2. Open `audio.py` and change the line of the sign in `SONGS`:
+2. Open `hands.py` and change the line of the sign in `SONGS`:
 
 ```python
 "CALL":      {"file": "mysong.mp3",    "start": 45, "length": 10},
@@ -61,7 +61,7 @@ You can also change the sounds of the techniques. Put a file with the same name 
 
 ## Make your own technique
 
-Add it to `TECHNIQUES` in `techniques.py`:
+Add it to `TECHNIQUES` in `hands.py`:
 
 ```python
 "ICE STORM": {
@@ -71,13 +71,11 @@ Add it to `TECHNIQUES` in `techniques.py`:
 },
 ```
 
-## How it works
+## Files
 
-| File | What it does |
+| File | What it is for |
 |---|---|
-| `hands.py` | Reads the camera, finds the 21 dots of each hand and draws everything |
-| `signs.py` | Checks which fingers are straight and finds the sign |
-| `techniques.py` | Remembers your last signs and finds techniques in them |
-| `audio.py` | Loads and plays the songs and sounds |
+| `hands.py` | The whole program. Your settings are at the top |
 | `musics` | The songs for the signs |
 | `sounds` | The sounds for the techniques |
+| `requirements.txt` | The list of libraries for the installation |
