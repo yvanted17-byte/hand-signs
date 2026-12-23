@@ -8,6 +8,8 @@ import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
+from signs import find_sign
+
 TITLE = "Hand signs - press Q to quit"
 
 MODEL = Path(__file__).parent / "hand_landmarker.task"
@@ -29,6 +31,9 @@ LINES = [
 # Colors in OpenCV are blue, green, red
 GREEN = (0, 255, 0)
 RED = (0, 0, 255)
+WHITE = (255, 255, 255)
+
+FONT = cv2.FONT_HERSHEY_SIMPLEX
 
 
 def download_model():
@@ -68,6 +73,10 @@ def draw_hand(frame, points):
         cv2.circle(frame, point, 5, RED, -1)
 
 
+def write(frame, text, position, size, color):
+    cv2.putText(frame, text, position, FONT, size, color, 2, cv2.LINE_AA)
+
+
 def window_is_open():
     """Return False if somebody closed the window with the X."""
     try:
@@ -100,6 +109,8 @@ def main():
 
         for points in find_hands(model, frame, milliseconds):
             draw_hand(frame, points)
+            x, y = points[0]
+            write(frame, find_sign(points), (x - 50, y + 35), 0.8, WHITE)
 
         cv2.imshow(TITLE, frame)
         if cv2.waitKey(1) & 0xFF == ord("q") or not window_is_open():
