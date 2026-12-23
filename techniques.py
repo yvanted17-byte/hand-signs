@@ -23,6 +23,10 @@ TECHNIQUES = {
         "signs": ["PEACE + PEACE"],
         "color": (255, 255, 255),
     },
+    "ENERGY BALL": {
+        "signs": ["FIST + FIST", "OPEN HAND + OPEN HAND"],
+        "color": (255, 140, 60),
+    },
 }
 
 # All times are in seconds
