@@ -84,6 +84,12 @@ def write(frame, text, position, size, color):
     cv2.putText(frame, text, position, FONT, size, color, 2, cv2.LINE_AA)
 
 
+def draw_history(frame, history):
+    """Show your last signs in the top left corner."""
+    for number, sign in enumerate(history):
+        write(frame, f"{number + 1}. {sign}", (15, 35 + number * 30), 0.7, YELLOW)
+
+
 def window_is_open():
     """Return False if somebody closed the window with the X."""
     try:
@@ -124,7 +130,7 @@ def main():
             write(frame, sign, (x - 50, y + 35), 0.8, WHITE)
 
         finder.update(join_signs(signs), now)
-        write(frame, finder.steady_sign, (15, 35), 0.7, YELLOW)
+        draw_history(frame, finder.history)
 
         cv2.imshow(TITLE, frame)
         if cv2.waitKey(1) & 0xFF == ord("q") or not window_is_open():
