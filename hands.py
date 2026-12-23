@@ -51,7 +51,7 @@ def load_model():
     options = vision.HandLandmarkerOptions(
         base_options=python.BaseOptions(model_asset_path=str(MODEL)),
         running_mode=vision.RunningMode.VIDEO,
-        num_hands=1,
+        num_hands=2,
     )
     return vision.HandLandmarker.create_from_options(options)
 
