@@ -11,3 +11,9 @@ def is_straight(points, tip, joint):
     """A finger is straight if its tip is further from the wrist than its joint."""
     wrist = points[0]
     return distance(points[tip], wrist) > distance(points[joint], wrist)
+
+
+def is_thumb_straight(points):
+    """The thumb moves to the side, so we measure from the little finger."""
+    little_finger = points[17]
+    return distance(points[4], little_finger) > distance(points[3], little_finger)
