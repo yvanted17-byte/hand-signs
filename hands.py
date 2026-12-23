@@ -8,6 +8,7 @@ import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
+from audio import load_sounds
 from signs import find_sign, join_signs
 from techniques import TECHNIQUES, TechniqueFinder, check_techniques, print_techniques
 
@@ -115,6 +116,7 @@ def main():
     print_techniques()
     download_model()
     model = load_model()
+    sounds = load_sounds()
     finder = TechniqueFinder()
 
     camera = cv2.VideoCapture(0)

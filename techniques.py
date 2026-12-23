@@ -5,26 +5,32 @@ from signs import SIGNS, join_signs
 
 # CHANGE YOUR TECHNIQUES HERE
 # signs: the signs you make one after the other ("A + B" = both hands together)
+# sound: the name of a file in the sounds folder, without .wav or .mp3
 # color: blue, green, red (each from 0 to 255)
 TECHNIQUES = {
     "FIRE BLAST": {
         "signs": ["FIST", "PEACE", "OPEN HAND"],
+        "sound": "fire",
         "color": (0, 110, 255),
     },
     "LIGHTNING": {
         "signs": ["PEACE", "ROCK", "POINTING"],
+        "sound": "lightning",
         "color": (255, 230, 120),
     },
     "WIND SLASH": {
         "signs": ["THREE", "FIST", "ROCK"],
+        "sound": "wind",
         "color": (170, 255, 170),
     },
     "CLONES": {
         "signs": ["PEACE + PEACE"],
+        "sound": "clones",
         "color": (255, 255, 255),
     },
     "ENERGY BALL": {
         "signs": ["FIST + FIST", "OPEN HAND + OPEN HAND"],
+        "sound": "energy",
         "color": (255, 140, 60),
     },
 }
