@@ -23,6 +23,7 @@ LINES = [
     (9, 10), (10, 11), (11, 12),            # middle finger
     (13, 14), (14, 15), (15, 16),           # ring finger
     (0, 17), (17, 18), (18, 19), (19, 20),  # little finger
+    (5, 9), (9, 13), (13, 17),              # palm
 ]
 
 # Colors in OpenCV are blue, green, red
