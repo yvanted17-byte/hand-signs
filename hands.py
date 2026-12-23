@@ -9,6 +9,7 @@ def main():
 
     while True:
         ok, frame = camera.read()
+        frame = cv2.flip(frame, 1)  # like a mirror
 
         cv2.imshow(TITLE, frame)
         if cv2.waitKey(1) & 0xFF == ord("q"):
