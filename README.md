@@ -14,4 +14,6 @@ py -3.13 -m venv .venv
 .venv\Scripts\python hands.py
 ```
 
+The first start needs internet, because the program downloads the hand model (8 MB).
+
 Press **Q** or close the window to stop.

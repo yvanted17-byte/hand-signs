@@ -1,7 +1,26 @@
 """Make hand signs in front of your camera."""
+import urllib.request
+from pathlib import Path
+
 import cv2
 
 TITLE = "Hand signs - press Q to quit"
+
+MODEL = Path(__file__).parent / "hand_landmarker.task"
+MODEL_URL = (
+    "https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
+    "hand_landmarker/float16/latest/hand_landmarker.task"
+)
+
+
+def download_model():
+    """Download the hand model (8 MB) the first time you start the program."""
+    if MODEL.exists():
+        return
+    print("Downloading the hand model ...")
+    part = MODEL.with_suffix(".part")
+    urllib.request.urlretrieve(MODEL_URL, part)
+    part.rename(MODEL)
 
 
 def window_is_open():
@@ -13,6 +32,8 @@ def window_is_open():
 
 
 def main():
+    download_model()
+
     camera = cv2.VideoCapture(0)
     if not camera.isOpened():
         print("No camera found. Is another program using it?")
