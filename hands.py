@@ -1,4 +1,4 @@
-"""Make hand signs in front of your camera."""
+"""Make hand signs in front of your camera to start a technique with sound."""
 import time
 import urllib.request
 from pathlib import Path
@@ -8,7 +8,7 @@ import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
-from audio import load_sounds
+from audio import load_sounds, play_sign, play_technique
 from signs import find_sign, join_signs
 from techniques import TECHNIQUES, TechniqueFinder, check_techniques, print_techniques
 
@@ -145,7 +145,12 @@ def main():
             x, y = points[0]
             write(frame, sign, (x - 50, y + 35), 0.8, WHITE)
 
-        finder.update(join_signs(signs), now)
+        new_sign = finder.update(join_signs(signs), now)
+        if new_sign and finder.technique:
+            play_technique(sounds, finder.technique)
+        elif new_sign:
+            play_sign(sounds, new_sign)
+
         draw_history(frame, finder.history)
         if finder.technique:
             draw_technique(frame, finder.technique)
