@@ -15,6 +15,10 @@ TECHNIQUES = {
         "signs": ["PEACE", "ROCK", "POINTING"],
         "color": (255, 230, 120),
     },
+    "WIND SLASH": {
+        "signs": ["THREE", "FIST", "ROCK"],
+        "color": (170, 255, 170),
+    },
 }
 
 # All times are in seconds
