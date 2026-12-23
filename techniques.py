@@ -3,6 +3,7 @@ from collections import Counter, deque
 
 # All times are in seconds
 HOLD_TIME = 0.25  # hold a sign this long, then it counts
+MAX_PAUSE = 3     # after this time without a new sign we forget all signs
 
 
 class TechniqueFinder:
@@ -12,9 +13,13 @@ class TechniqueFinder:
         self.pictures = deque()                   # time and sign of the last pictures
         self.history = deque(maxlen=5)            # signs that really count
         self.steady_sign = ""                     # the sign you make right now
+        self.last_time = 0                        # time of the last new sign
 
     def update(self, sign, now):
         """Call this for every picture. Returns a new sign, or "" if nothing is new."""
+        if now - self.last_time > MAX_PAUSE:
+            self.history.clear()
+
         # Look at all pictures of the last moment. One wrong picture is no problem,
         # because the sign only has to be in 70 % of them.
         self.pictures.append((now, sign))
@@ -29,4 +34,5 @@ class TechniqueFinder:
             return ""
 
         self.history.append(best)
+        self.last_time = now
         return best
