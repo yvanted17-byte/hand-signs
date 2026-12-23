@@ -6,6 +6,20 @@ HOLD_TIME = 0.25  # hold a sign this long, then it counts
 MAX_PAUSE = 3     # after this time without a new sign we forget all signs
 
 
+def contains(history, steps):
+    """True if all steps are in the history in the right order.
+
+    Other signs in between are allowed, so one mistake does not matter.
+    """
+    position = 0
+    for sign in history:
+        if sign == steps[position]:
+            position += 1
+            if position == len(steps):
+                return True
+    return False
+
+
 class TechniqueFinder:
     """Gets the sign of every picture and tells you when a technique is done."""
 
