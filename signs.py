@@ -51,3 +51,8 @@ def find_sign(points):
         if all(p is None or p == f for p, f in zip(pattern, fingers)):
             return name
     return ""
+
+
+def join_signs(signs):
+    """Make one name for both hands: ["PEACE", "FIST"] becomes "FIST + PEACE"."""
+    return " + ".join(sorted(sign for sign in signs if sign))
