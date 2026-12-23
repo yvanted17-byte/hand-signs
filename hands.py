@@ -9,7 +9,7 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 from signs import find_sign, join_signs
-from techniques import TechniqueFinder
+from techniques import TECHNIQUES, TechniqueFinder
 
 TITLE = "Hand signs - press Q to quit"
 
@@ -90,6 +90,18 @@ def draw_history(frame, history):
         write(frame, f"{number + 1}. {sign}", (15, 35 + number * 30), 0.7, YELLOW)
 
 
+def draw_technique(frame, name):
+    """Show the name of the technique in big letters at the bottom."""
+    height, width = frame.shape[:2]
+    size = 2.2
+    text_width = cv2.getTextSize(name, FONT, size, 2)[0][0]
+    if text_width > 0.9 * width:  # too long, so make it smaller
+        size = size * 0.9 * width / text_width
+        text_width = 0.9 * width
+    x = int((width - text_width) / 2)
+    write(frame, name, (x, height - 30), size, TECHNIQUES[name]["color"])
+
+
 def window_is_open():
     """Return False if somebody closed the window with the X."""
     try:
@@ -132,7 +144,7 @@ def main():
         finder.update(join_signs(signs), now)
         draw_history(frame, finder.history)
         if finder.technique:
-            write(frame, finder.technique, (15, 35), 0.7, WHITE)
+            draw_technique(frame, finder.technique)
 
         cv2.imshow(TITLE, frame)
         if cv2.waitKey(1) & 0xFF == ord("q") or not window_is_open():

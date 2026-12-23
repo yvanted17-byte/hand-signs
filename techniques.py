@@ -5,9 +5,11 @@ from signs import join_signs
 
 # CHANGE YOUR TECHNIQUES HERE
 # signs: the signs you make one after the other ("A + B" = both hands together)
+# color: blue, green, red (each from 0 to 255)
 TECHNIQUES = {
     "FIRE BLAST": {
         "signs": ["FIST", "PEACE", "OPEN HAND"],
+        "color": (0, 110, 255),
     },
 }
 
