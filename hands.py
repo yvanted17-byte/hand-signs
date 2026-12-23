@@ -7,9 +7,12 @@ TITLE = "Hand signs - press Q to quit"
 def main():
     camera = cv2.VideoCapture(0)
 
-    ok, frame = camera.read()
-    cv2.imshow(TITLE, frame)
-    cv2.waitKey(0)  # wait until you press a key
+    while True:
+        ok, frame = camera.read()
+
+        cv2.imshow(TITLE, frame)
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            break
 
     camera.release()
     cv2.destroyAllWindows()
