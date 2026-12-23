@@ -1,0 +1,7 @@
+# Python environment and cache
+.venv/
+__pycache__/
+
+# The program downloads the hand model by itself
+hand_landmarker.task
+hand_landmarker.part
