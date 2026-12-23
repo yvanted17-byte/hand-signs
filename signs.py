@@ -17,3 +17,14 @@ def is_thumb_straight(points):
     """The thumb moves to the side, so we measure from the little finger."""
     little_finger = points[17]
     return distance(points[4], little_finger) > distance(points[3], little_finger)
+
+
+def get_fingers(points):
+    """Return five numbers (1 = straight, 0 = bent), starting with the thumb."""
+    return [
+        int(is_thumb_straight(points)),
+        int(is_straight(points, 8, 6)),    # index finger
+        int(is_straight(points, 12, 10)),  # middle finger
+        int(is_straight(points, 16, 14)),  # ring finger
+        int(is_straight(points, 20, 18)),  # little finger
+    ]
