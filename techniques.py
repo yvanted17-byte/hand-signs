@@ -10,6 +10,7 @@ class TechniqueFinder:
 
     def __init__(self):
         self.pictures = deque()                   # time and sign of the last pictures
+        self.history = deque(maxlen=5)            # signs that really count
         self.steady_sign = ""                     # the sign you make right now
 
     def update(self, sign, now):
@@ -24,4 +25,8 @@ class TechniqueFinder:
         if count < 0.7 * len(signs) or best == self.steady_sign:
             return ""
         self.steady_sign = best
+        if best == "":
+            return ""
+
+        self.history.append(best)
         return best
