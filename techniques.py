@@ -1,7 +1,7 @@
 """Remembers your last signs and finds techniques in them."""
 from collections import Counter, deque
 
-from signs import join_signs
+from signs import SIGNS, join_signs
 
 # CHANGE YOUR TECHNIQUES HERE
 # signs: the signs you make one after the other ("A + B" = both hands together)
@@ -95,6 +95,18 @@ class TechniqueFinder:
             self.technique = max(done, key=lambda name: len(get_steps(name)))
             self.history.clear()
         return best
+
+
+def check_techniques():
+    """Print a hint if a technique can not work."""
+    for name in TECHNIQUES:
+        for step in get_steps(name):
+            for sign in step.split(" + "):
+                if sign not in SIGNS:
+                    print(f'{name}: there is no sign "{sign}" in signs.py')
+        for other in TECHNIQUES:
+            if other != name and contains(get_steps(name), get_steps(other)):
+                print(f"{name}: all signs of {other} are in it, so {other} may start first")
 
 
 def print_techniques():

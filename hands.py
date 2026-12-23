@@ -9,7 +9,7 @@ from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
 from signs import find_sign, join_signs
-from techniques import TECHNIQUES, TechniqueFinder, print_techniques
+from techniques import TECHNIQUES, TechniqueFinder, check_techniques, print_techniques
 
 TITLE = "Hand signs - press Q to quit"
 
@@ -111,6 +111,7 @@ def window_is_open():
 
 
 def main():
+    check_techniques()
     print_techniques()
     download_model()
     model = load_model()
