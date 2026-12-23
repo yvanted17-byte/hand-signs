@@ -6,9 +6,15 @@ TITLE = "Hand signs - press Q to quit"
 
 def main():
     camera = cv2.VideoCapture(0)
+    if not camera.isOpened():
+        print("No camera found. Is another program using it?")
+        return
 
     while True:
         ok, frame = camera.read()
+        if not ok:
+            print("The camera does not send pictures.")
+            break
         frame = cv2.flip(frame, 1)  # like a mirror
 
         cv2.imshow(TITLE, frame)
