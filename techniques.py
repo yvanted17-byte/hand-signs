@@ -95,3 +95,10 @@ class TechniqueFinder:
             self.technique = max(done, key=lambda name: len(get_steps(name)))
             self.history.clear()
         return best
+
+
+def print_techniques():
+    """Print all techniques, so you know which signs to make."""
+    print("Techniques:")
+    for name in TECHNIQUES:
+        print(f"  {name}: {' > '.join(get_steps(name))}")
