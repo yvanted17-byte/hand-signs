@@ -8,7 +8,8 @@ import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
-from signs import find_sign
+from signs import find_sign, join_signs
+from techniques import TechniqueFinder
 
 TITLE = "Hand signs - press Q to quit"
 
@@ -31,6 +32,7 @@ LINES = [
 # Colors in OpenCV are blue, green, red
 GREEN = (0, 255, 0)
 RED = (0, 0, 255)
+YELLOW = (0, 255, 255)
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 
@@ -93,6 +95,7 @@ def window_is_open():
 def main():
     download_model()
     model = load_model()
+    finder = TechniqueFinder()
 
     camera = cv2.VideoCapture(0)
     if not camera.isOpened():
@@ -112,10 +115,16 @@ def main():
         now = time.monotonic() - start
         milliseconds = max(int(now * 1000), milliseconds + 1)
 
+        signs = []
         for points in find_hands(model, frame, milliseconds):
+            sign = find_sign(points)
+            signs.append(sign)
             draw_hand(frame, points)
             x, y = points[0]
-            write(frame, find_sign(points), (x - 50, y + 35), 0.8, WHITE)
+            write(frame, sign, (x - 50, y + 35), 0.8, WHITE)
+
+        finder.update(join_signs(signs), now)
+        write(frame, finder.steady_sign, (15, 35), 0.7, YELLOW)
 
         cv2.imshow(TITLE, frame)
         if cv2.waitKey(1) & 0xFF == ord("q") or not window_is_open():

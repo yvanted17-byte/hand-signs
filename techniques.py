@@ -1,0 +1,27 @@
+"""Remembers your last signs and finds techniques in them."""
+from collections import Counter, deque
+
+# All times are in seconds
+HOLD_TIME = 0.25  # hold a sign this long, then it counts
+
+
+class TechniqueFinder:
+    """Gets the sign of every picture and tells you when a technique is done."""
+
+    def __init__(self):
+        self.pictures = deque()                   # time and sign of the last pictures
+        self.steady_sign = ""                     # the sign you make right now
+
+    def update(self, sign, now):
+        """Call this for every picture. Returns a new sign, or "" if nothing is new."""
+        # Look at all pictures of the last moment. One wrong picture is no problem,
+        # because the sign only has to be in 70 % of them.
+        self.pictures.append((now, sign))
+        while now - self.pictures[0][0] > HOLD_TIME:
+            self.pictures.popleft()
+        signs = [picture[1] for picture in self.pictures]
+        best, count = Counter(signs).most_common(1)[0]
+        if count < 0.7 * len(signs) or best == self.steady_sign:
+            return ""
+        self.steady_sign = best
+        return best
