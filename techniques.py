@@ -74,9 +74,8 @@ class TechniqueFinder:
 
         self.history.append(best)
         self.last_time = now
-        for name in TECHNIQUES:
-            if contains(self.history, get_steps(name)):
-                self.technique = name
-                self.history.clear()
-                break
+        done = [name for name in TECHNIQUES if contains(self.history, get_steps(name))]
+        if done:
+            self.technique = max(done, key=lambda name: len(get_steps(name)))
+            self.history.clear()
         return best
