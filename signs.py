@@ -1,6 +1,14 @@
 """Finds out which sign a hand makes."""
 import math
 
+# CHANGE YOUR SIGNS HERE
+# Order: thumb, index, middle, ring, little finger
+# 1 = straight, 0 = bent, None = does not matter
+SIGNS = {
+    "FIST":      (0, 0, 0, 0, 0),
+    "OPEN HAND": (None, 1, 1, 1, 1),
+}
+
 
 def distance(a, b):
     """Return how many pixels are between two dots."""
@@ -28,3 +36,12 @@ def get_fingers(points):
         int(is_straight(points, 16, 14)),  # ring finger
         int(is_straight(points, 20, 18)),  # little finger
     ]
+
+
+def find_sign(points):
+    """Return the name of the sign, or "" if there is no sign like this."""
+    fingers = get_fingers(points)
+    for name, pattern in SIGNS.items():
+        if all(p is None or p == f for p, f in zip(pattern, fingers)):
+            return name
+    return ""
