@@ -11,6 +11,10 @@ TECHNIQUES = {
         "signs": ["FIST", "PEACE", "OPEN HAND"],
         "color": (0, 110, 255),
     },
+    "LIGHTNING": {
+        "signs": ["PEACE", "ROCK", "POINTING"],
+        "color": (255, 230, 120),
+    },
 }
 
 # All times are in seconds
