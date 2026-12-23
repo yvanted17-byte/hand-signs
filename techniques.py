@@ -19,6 +19,10 @@ TECHNIQUES = {
         "signs": ["THREE", "FIST", "ROCK"],
         "color": (170, 255, 170),
     },
+    "CLONES": {
+        "signs": ["PEACE + PEACE"],
+        "color": (255, 255, 255),
+    },
 }
 
 # All times are in seconds
