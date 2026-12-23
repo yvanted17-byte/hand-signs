@@ -132,6 +132,28 @@ def energy():
     return sound
 
 
+def sparkle():
+    """Small bells, one higher than the other."""
+    sound = np.zeros(int(1.2 * RATE))
+    for number, frequency in enumerate((1568, 2093, 2637, 3136, 4186)):
+        t = seconds(0.8)
+        bell = tone(frequency, 0.8) + 0.3 * tone(frequency * 2.76, 0.8)
+        add(sound, bell * np.exp(-t * 7), number * 0.07)
+    return sound
+
+
+def shock():
+    """A dramatic "dun!"."""
+    t = seconds(1.4)
+    sound = np.zeros(len(t))
+    for frequency in (146.8, 220, 293.7, 349.2, 440):
+        for overtone in range(1, 13):
+            sound += tone(frequency * overtone, 1.4) * np.exp(-t * overtone / 3) / overtone
+    sound *= np.exp(-t * 2.5)
+    add(sound, tone(60 + 200 * np.exp(-t * 20), 1.4) * np.exp(-t * 7) * 4, 0)
+    return sound
+
+
 if __name__ == "__main__":
-    for make in (sign, fire, lightning, wind, clones, energy):
+    for make in (sign, fire, lightning, wind, clones, energy, sparkle, shock):
         save(make.__name__, make())
