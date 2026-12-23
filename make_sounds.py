@@ -81,6 +81,20 @@ def fire():
     return sound
 
 
+def lightning():
+    """Many fast electric chirps and a thunder at the end."""
+    sound = np.zeros(int(2.4 * RATE))
+    for start in np.arange(0, 1.4, 0.035):
+        t = seconds(0.03)
+        chirp = tone(random.uniform(3000, 6500) * np.exp(-t * 25), 0.03)
+        spark = chirp * 0.5 + noise(0.03) * 0.5
+        add(sound, spark * np.exp(-t * 70) * (0.3 + 0.5 * start), start)
+    t = seconds(1.0)
+    thunder = darker(noise(1.0), 25) + 0.5 * noise(1.0) * np.exp(-t * 18)
+    add(sound, thunder * np.exp(-t * 4) * 1.3, 1.4)
+    return sound
+
+
 if __name__ == "__main__":
-    for make in (sign, fire):
+    for make in (sign, fire, lightning):
         save(make.__name__, make())
