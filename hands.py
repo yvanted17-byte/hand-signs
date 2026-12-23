@@ -1,8 +1,10 @@
 """Make hand signs in front of your camera."""
+import time
 import urllib.request
 from pathlib import Path
 
 import cv2
+import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
@@ -13,6 +15,9 @@ MODEL_URL = (
     "https://storage.googleapis.com/mediapipe-models/hand_landmarker/"
     "hand_landmarker/float16/latest/hand_landmarker.task"
 )
+
+# Colors in OpenCV are blue, green, red
+RED = (0, 0, 255)
 
 
 def download_model():
@@ -34,6 +39,22 @@ def load_model():
     return vision.HandLandmarker.create_from_options(options)
 
 
+def find_hands(model, frame, milliseconds):
+    """Return a list of hands. Every hand is a list of 21 dots (x, y) in pixels."""
+    height, width = frame.shape[:2]
+    # MediaPipe needs red, green, blue, but OpenCV uses blue, green, red
+    rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+    result = model.detect_for_video(image, milliseconds)
+    return [[(int(p.x * width), int(p.y * height)) for p in hand]
+            for hand in result.hand_landmarks]
+
+
+def draw_hand(frame, points):
+    for point in points:
+        cv2.circle(frame, point, 5, RED, -1)
+
+
 def window_is_open():
     """Return False if somebody closed the window with the X."""
     try:
@@ -51,12 +72,21 @@ def main():
         print("No camera found. Is another program using it?")
         return
 
+    start = time.monotonic()
+    milliseconds = 0
     while True:
         ok, frame = camera.read()
         if not ok:
             print("The camera does not send pictures.")
             break
         frame = cv2.flip(frame, 1)  # like a mirror
+
+        # The time must be bigger for every new picture
+        now = time.monotonic() - start
+        milliseconds = max(int(now * 1000), milliseconds + 1)
+
+        for points in find_hands(model, frame, milliseconds):
+            draw_hand(frame, points)
 
         cv2.imshow(TITLE, frame)
         if cv2.waitKey(1) & 0xFF == ord("q") or not window_is_open():
