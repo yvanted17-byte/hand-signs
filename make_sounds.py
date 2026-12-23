@@ -118,6 +118,20 @@ def clones():
     return sound
 
 
+def energy():
+    """A tone that gets higher and louder, and then a big boom."""
+    sound = np.zeros(int(3.0 * RATE))
+    t = seconds(1.5)
+    wobble = 1 + 0.4 * np.sin(2 * np.pi * (6 + 8 * t) * t)
+    charge = tone(200 * 2 ** (t * 1.8), 1.5) + 0.6 * tone(300 * 2 ** (t * 1.8), 1.5)
+    charge += 0.5 * darker(noise(1.5), 7)
+    add(sound, charge * wobble * (t / 1.5) ** 2 * 0.5, 0)
+    t = seconds(1.5)
+    boom = tone(50 + 200 * np.exp(-t * 7), 1.5) + 1.2 * darker(noise(1.5), 14)
+    add(sound, boom * np.exp(-t * 3) * 1.2, 1.5)
+    return sound
+
+
 if __name__ == "__main__":
-    for make in (sign, fire, lightning, wind, clones):
+    for make in (sign, fire, lightning, wind, clones, energy):
         save(make.__name__, make())
