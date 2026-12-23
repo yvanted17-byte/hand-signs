@@ -3,6 +3,8 @@ import urllib.request
 from pathlib import Path
 
 import cv2
+from mediapipe.tasks import python
+from mediapipe.tasks.python import vision
 
 TITLE = "Hand signs - press Q to quit"
 
@@ -23,6 +25,15 @@ def download_model():
     part.rename(MODEL)
 
 
+def load_model():
+    options = vision.HandLandmarkerOptions(
+        base_options=python.BaseOptions(model_asset_path=str(MODEL)),
+        running_mode=vision.RunningMode.VIDEO,
+        num_hands=1,
+    )
+    return vision.HandLandmarker.create_from_options(options)
+
+
 def window_is_open():
     """Return False if somebody closed the window with the X."""
     try:
@@ -33,6 +44,7 @@ def window_is_open():
 
 def main():
     download_model()
+    model = load_model()
 
     camera = cv2.VideoCapture(0)
     if not camera.isOpened():
