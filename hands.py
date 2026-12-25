@@ -11,11 +11,6 @@ import pygame
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
 
-# ==================== CHANGE YOUR SETTINGS HERE ====================
-
-# SIGNS
-# Order: thumb, index, middle, ring, little finger
-# 1 = straight, 0 = bent, None = does not matter
 SIGNS = {
     "FIST":      (0, 0, 0, 0, 0),
     "OPEN HAND": (None, 1, 1, 1, 1),
@@ -27,10 +22,6 @@ SIGNS = {
     "CALL":      (1, 0, 0, 0, 1),
 }
 
-# SONGS FOR THE SIGNS
-# file: the name of a song in the musics folder
-# start: where your part begins, in seconds
-# length: how many seconds you want to hear
 SONGS = {
     "FIST":      {"file": "fist.mp3",      "start": 0, "length": 12},
     "OPEN HAND": {"file": "open_hand.mp3", "start": 0, "length": 12},
@@ -42,10 +33,6 @@ SONGS = {
     "CALL":      {"file": "call.mp3",      "start": 0, "length": 12},
 }
 
-# TECHNIQUES
-# signs: the signs you make one after the other ("A + B" = both hands together)
-# sound: the name of a file in the sounds folder, without .wav or .mp3
-# color: blue, green, red (each from 0 to 255)
 TECHNIQUES = {
     "FIRE BLAST": {
         "signs": ["FIST", "PEACE", "OPEN HAND"],
@@ -74,12 +61,10 @@ TECHNIQUES = {
     },
 }
 
-# All times are in seconds
 HOLD_TIME = 0.25  # hold a sign this long, then it counts
 MAX_PAUSE = 3     # after this time without a new sign we forget all signs
 SHOW_TIME = 2     # a technique stays on the screen this long
 
-# ===================================================================
 
 TITLE = "Hand signs - press Q to quit"
 
@@ -92,7 +77,6 @@ MODEL_URL = (
     "hand_landmarker/float16/latest/hand_landmarker.task"
 )
 
-# Which dots are linked with a line (every hand has 21 dots, 0 to 20)
 LINES = [
     (0, 1), (1, 2), (2, 3), (3, 4),         # thumb
     (0, 5), (5, 6), (6, 7), (7, 8),         # index finger
@@ -102,7 +86,6 @@ LINES = [
     (5, 9), (9, 13), (13, 17),              # palm
 ]
 
-# Colors in OpenCV are blue, green, red
 GREEN = (0, 255, 0)
 RED = (0, 0, 255)
 YELLOW = (0, 255, 255)
@@ -111,8 +94,6 @@ BLACK = (0, 0, 0)
 
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 
-
-# -------------------- Signs --------------------
 
 def distance(a, b):
     """Return how many pixels are between two dots."""
@@ -156,8 +137,6 @@ def join_signs(signs):
     return " + ".join(sorted(sign for sign in signs if sign))
 
 
-# -------------------- Techniques --------------------
-
 def get_steps(name):
     """Return the signs of a technique. "B + A" and "A + B" are the same."""
     steps = TECHNIQUES[name]["signs"]
@@ -196,8 +175,6 @@ class TechniqueFinder:
         if now - self.last_time > MAX_PAUSE:
             self.history.clear()
 
-        # Look at all pictures of the last moment. One wrong picture is no problem,
-        # because the sign only has to be in 70 % of them.
         self.pictures.append((now, sign))
         while now - self.pictures[0][0] > HOLD_TIME:
             self.pictures.popleft()
@@ -207,7 +184,6 @@ class TechniqueFinder:
             return ""
         self.steady_sign = best
 
-        # New signs do not count while a technique is on the screen
         if best == "" or self.technique:
             return ""
 
@@ -343,9 +319,6 @@ def find_hands(model, frame, milliseconds):
     return [[(int(p.x * width), int(p.y * height)) for p in hand]
             for hand in result.hand_landmarks]
 
-
-# -------------------- Drawing --------------------
-
 def draw_hand(frame, points):
     for start, end in LINES:
         cv2.line(frame, points[start], points[end], GREEN, 2)
@@ -380,14 +353,11 @@ def draw_technique(frame, name):
 
 
 def window_is_open():
-    """Return False if somebody closed the window with the X."""
     try:
         return cv2.getWindowProperty(TITLE, cv2.WND_PROP_VISIBLE) >= 1
     except cv2.error:
         return False
 
-
-# -------------------- Start --------------------
 
 def main():
     check_techniques()
